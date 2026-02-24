@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<div class="bg-white p-6 sm:p-8 max-w-7xl mx-auto mb-6 rounded shadow">
+    <h1 class="text-2xl sm:text-3xl font-bold pb-4 text-center sm:text-left">Job Dashboard</h1>
+
+    <div class="flex gap-4">
+        <div class="bg-red-200 rounded shadow flex-1 flex flex-col items-center justify-center p-4">
+            Total: <br><span id="totalCount" class="font-bold text-xl">0</span>
+        </div>
+        <div class="bg-blue-200 rounded shadow flex-1 flex flex-col items-center justify-center p-4">
+            Interview: <br><span id="interviewCount" class="text-green-600 font-bold text-xl">0</span>
+        </div>
+        <div class="bg-red-200 rounded shadow flex-1 flex flex-col items-center justify-center p-4">
+            Rejected: <br><span id="rejectedCount" class="text-red-600 font-bold text-xl">0</span>
+        </div>
+    </div>
+</div>
+<!-- MAIN CONTAINER -->
+<div class="p-6 max-w-7xl mx-auto">
+
+    <!-- TITLE + COUNT -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-semibold">Available Jobs</h2>
+
+        <span id="totalJobs" class="text-gray-600">Total Jobs: 0</span>
+    </div>
+
+    <!-- TABS -->
+<div class="flex flex-wrap gap-3 mb-6">
+
+    <button onclick="showTab('all', this)" 
+        class="tab-btn px-5 py-2 rounded-full text-sm font-semibold 
+        bg-gray-200 text-gray-700 
+        hover:bg-gray-300 transition">
+        All
+    </button>
+
+    <button onclick="showTab('interview', this)" 
+        class="tab-btn px-5 py-2 rounded-full text-sm font-semibold 
+        bg-gray-200 text-gray-700 
+        hover:bg-gray-300 transition">
+        Interview
+    </button>
+
+    <button onclick="showTab('rejected', this)" 
+        class="tab-btn px-5 py-2 rounded-full text-sm font-semibold 
+        bg-gray-200 text-gray-700 
+        hover:bg-gray-300 transition">
+        Rejected
+    </button>
+
+</div>
+
+    <!-- NO JOB MESSAGE -->
+    <div id="noJobsMsg" class="hidden text-center py-10">
+        <div class="text-4xl mb-3">📭</div>
+        <h3 class="text-lg font-semibold">No jobs available</h3>
+        <p class="text-gray-500">Try adding or changing job status</p>
+    </div>
+
+    <!-- JOB CARDS -->
+    <div id="jobsContainer"
+        class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+
+</div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
